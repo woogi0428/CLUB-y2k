@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLUB y2k</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;color:#000;background:#fff;}
+a{text-decoration:none;color:inherit;}
+
+/* TOP BANNER */
+.top-banner{background:#111;color:#fff;text-align:center;padding:10px;font-size:12px;letter-spacing:.3px;}
+
+/* HEADER */
+.header{display:flex;align-items:center;justify-content:space-between;padding:14px 40px;border-bottom:1px solid #ebebeb;background:#fff;position:sticky;top:0;z-index:100;}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px;}
+.main-nav{display:flex;gap:26px;list-style:none;}
+.main-nav a{font-size:13px;font-weight:500;color:#000;}
+.main-nav a:hover{opacity:.6;}
+.header-icons{display:flex;gap:16px;align-items:center;}
+.icon-btn{background:none;border:none;cursor:pointer;padding:2px;display:flex;align-items:center;}
+
+/* HERO */
+.hero{display:flex;min-height:480px;background:#faf8f5;overflow:hidden;}
+.hero-left{flex:1;padding:70px 60px;display:flex;flex-direction:column;justify-content:center;}
+.hero-date{font-size:14px;color:#555;margin-bottom:10px;}
+.hero-title{font-size:36px;font-weight:800;line-height:1.2;margin-bottom:28px;}
+.hero-offers{display:flex;gap:32px;margin-bottom:36px;align-items:flex-start;}
+.offer-discount{font-size:15px;font-weight:500;line-height:1.5;}
+.offer-discount strong{font-size:26px;font-weight:800;display:block;}
+.offer-free{flex:1;}
+.offer-badge{display:inline-block;border:1px solid #aaa;font-size:10px;padding:2px 8px;margin-bottom:8px;color:#555;}
+.offer-free-title{font-size:15px;font-weight:700;margin-bottom:5px;}
+.offer-free-desc{font-size:12px;color:#666;line-height:1.5;}
+.shop-now-link{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1.5px solid #000;padding-bottom:2px;display:inline-block;}
+.hero-right{flex:1.1;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding-top:40px;}
+.hero-fig{border-radius:4px 4px 0 0;overflow:hidden;}
+.hero-fig:nth-child(1){width:175px;height:380px;background:linear-gradient(170deg,#f5e8dc 0%,#e8d0c0 100%);}
+.hero-fig:nth-child(2){width:175px;height:360px;background:linear-gradient(170deg,#f5f0e0 0%,#e8d8c0 100%);}
+.hero-fig:nth-child(3){width:175px;height:370px;background:linear-gradient(170deg,#dff0e4 0%,#c8e0cc 100%);}
+
+/* CAROUSEL DOTS */
+.carousel-dots{display:flex;justify-content:center;gap:7px;padding:16px;background:#faf8f5;}
+.dot{width:7px;height:7px;border-radius:50%;background:#d0ccc8;cursor:pointer;}
+.dot.active{background:#333;}
+
+/* SECTIONS */
+.section{padding:56px 40px;}
+
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+.section-title{font-size:20px;font-weight:700;}
+
+.filter-tabs{display:flex;gap:22px;list-style:none;}
+.filter-tabs a{font-size:13px;font-weight:500;color:#888;}
+.filter-tabs a:hover{color:#000;}
+.filter-tabs .active a{color:#000;border-bottom:1.5px solid #000;padding-bottom:2px;}
+
+/* PRODUCT GRID */
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 14px;}
+.product-card{display:flex;flex-direction:column;}
+.product-img-wrap{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;margin-bottom:10px;}
+
+.p1{background:linear-gradient(160deg,#ddeedd 40%,#c4d8c4 100%);}
+.p2{background:linear-gradient(160deg,#7a6050 30%,#5a4030 100%);}
+.p3{background:linear-gradient(160deg,#f5f0e4 40%,#e8e0d0 100%);}
+.p4{background:linear-gradient(160deg,#e8c8c0 40%,#d4a8a0 100%);}
+.p5{background:linear-gradient(160deg,#f0dcd8 40%,#e0c8c4 100%);}
+.p6{background:linear-gradient(160deg,#d0c4b8 40%,#c0b4a8 100%);}
+.p7{background:linear-gradient(160deg,#c4c8b8 40%,#aeb4a0 100%);}
+.p8{background:linear-gradient(160deg,#e0d8d0 40%,#c8c0b8 100%);}
+
+.badge-pos{position:absolute;top:10px;left:10px;z-index:2;}
+.badge-discount{background:#222;color:#fff;font-size:11px;font-weight:600;padding:3px 8px;}
+.badge-soldout{background:#666;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;letter-spacing:.5px;}
+.choose-opts-btn{position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);border:none;padding:11px;font-size:12px;font-weight:600;cursor:pointer;letter-spacing:.3px;}
+.prod-arrow{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;background:rgba(255,255,255,.85);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;border:none;}
+
+.product-name{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;}
+.product-price{font-size:12px;margin-bottom:7px;}
+.price-orig{text-decoration:line-through;color:#999;margin-right:5px;}
+.price-sale{font-weight:600;color:#000;}
+
+.color-swatches{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.swatch{width:13px;height:13px;border-radius:50%;cursor:pointer;border:1px solid rgba(0,0,0,.1);}
+.swatch.sel{outline:1.5px solid #000;outline-offset:1px;}
+
+.view-all-wrap{text-align:center;margin-top:40px;}
+.view-all-btn{display:inline-block;padding:11px 48px;border:1px solid #000;font-size:12px;font-weight:600;letter-spacing:1px;transition:all .2s;}
+.view-all-btn:hover{background:#000;color:#fff;}
+
+/* POPULAR CATEGORIES */
+.section-header-arrows{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+.nav-arrows{display:flex;gap:8px;}
+.nav-arrow-btn{width:34px;height:34px;border:1px solid #ddd;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;}
+.nav-arrow-btn:hover{background:#f5f5f5;}
+
+.categories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.cat-card{cursor:pointer;}
+.cat-img{width:100%;aspect-ratio:3/4;margin-bottom:10px;}
+.cat-img.c1{background:linear-gradient(170deg,#1a5a4a 0%,#2d8060 100%);}
+.cat-img.c2{background:linear-gradient(170deg,#b0b4b8 0%,#8a8e92 100%);}
+.cat-img.c3{background:linear-gradient(170deg,#f0e8e4 0%,#ddd0cc 100%);}
+.cat-img.c4{background:linear-gradient(170deg,#1a5a4a 0%,#2d8060 100%);}
+.cat-bottom{display:flex;justify-content:space-between;align-items:flex-start;}
+.cat-name{font-size:14px;font-weight:700;margin-bottom:4px;}
+.cat-desc{font-size:11px;color:#777;line-height:1.4;}
+.cat-arrow{font-size:16px;margin-top:2px;color:#444;}
+
+/* NEW ARRIVAL */
+.new-arrival{display:flex;min-height:520px;}
+.na-left{flex:1.2;position:relative;background:linear-gradient(160deg,#ccc4bc 0%,#b8b0a8 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.na-main-img{width:58%;height:82%;background:linear-gradient(170deg,#1a1a1a 0%,#2e2e2e 100%);border-radius:2px;}
+.na-thumbs{position:absolute;left:20px;top:20px;display:flex;flex-direction:column;gap:8px;}
+.na-thumb{width:68px;height:88px;border-radius:2px;}
+.na-thumb:nth-child(1){background:#e8e0d8;}
+.na-thumb:nth-child(2){background:#d8d0c8;}
+.na-thumb:nth-child(3){background:#c8c0b8;}
+
+.na-right{flex:1;padding:60px 50px;display:flex;flex-direction:column;justify-content:center;background:#f8f6f2;}
+.na-label{font-size:10px;letter-spacing:2px;color:#888;text-transform:uppercase;margin-bottom:12px;}
+.na-heading{font-size:26px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:32px;}
+.na-card-wrap{position:relative;display:inline-block;margin-bottom:20px;}
+.na-card{background:#fff;padding:16px;width:200px;}
+.na-card-badge{display:inline-block;background:#222;color:#fff;font-size:11px;font-weight:600;padding:3px 8px;margin-bottom:10px;}
+.na-card-img{width:100%;aspect-ratio:3/4;background:linear-gradient(170deg,#1a1a1a,#2e2e2e);margin-bottom:10px;}
+.na-choose-btn{width:100%;background:#fff;border:1px solid #ddd;padding:9px;font-size:11px;font-weight:600;cursor:pointer;letter-spacing:.5px;}
+.na-prev,.na-next{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;background:#fff;border:1px solid #eee;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.na-prev{left:-14px;}
+.na-next{right:-14px;}
+.na-prod-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #eee;}
+.na-prod-name{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px;}
+.na-prod-price{font-size:11px;color:#888;}
+.na-prod-price .orig{text-decoration:line-through;}
+.na-prod-price .sale{font-weight:600;color:#000;margin-left:4px;}
+
+/* FOOTER */
+footer{background:#fff;border-top:1px solid #ebebeb;padding:56px 40px 28px;}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1.8fr;gap:40px;margin-bottom:50px;}
+.footer-col-title{font-size:13px;font-weight:700;margin-bottom:18px;letter-spacing:.5px;}
+.footer-links-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.footer-links-list a{font-size:13px;color:#555;}
+.footer-links-list a:hover{color:#000;}
+.footer-email-desc{font-size:12px;color:#555;line-height:1.6;margin-bottom:14px;}
+.email-form{display:flex;border:1px solid #ccc;margin-bottom:18px;}
+.email-form input{flex:1;border:none;padding:11px 14px;font-size:13px;outline:none;color:#333;}
+.email-form input::placeholder{color:#aaa;}
+.email-form button{padding:11px 16px;background:#000;color:#fff;border:none;cursor:pointer;font-size:18px;line-height:1;}
+.social-icons{display:flex;gap:10px;align-items:center;}
+.social-icon{width:30px;height:30px;border:1px solid #e0e0e0;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;}
+.social-icon:hover{background:#f5f5f5;}
+.social-icon svg{width:14px;height:14px;}
+
+.footer-bottom{border-top:1px solid #ebebeb;padding-top:24px;display:flex;justify-content:space-between;align-items:flex-start;}
+.footer-company{font-size:11px;color:#999;line-height:1.9;}
+.footer-policy{display:flex;gap:14px;margin-top:12px;}
+.footer-policy a{font-size:11px;color:#999;}
+.footer-policy a:hover{color:#000;}
+.footer-brand{font-size:36px;font-weight:900;letter-spacing:-0.5px;margin-bottom:8px;}
+.footer-copy{font-size:11px;color:#aaa;text-align:right;}
+
+/* REWARDS */
+.rewards-btn{position:fixed;bottom:20px;right:20px;background:#111;color:#fff;padding:9px 16px;font-size:12px;font-weight:600;cursor:pointer;border-radius:4px;border:none;letter-spacing:.3px;z-index:999;}
+</style>
+</head>
+<body>
+
+<!-- TOP BANNER -->
+<div class="top-banner">Free shipping to United States on all orders above $90</div>
+
+<!-- HEADER -->
+<header class="header">
+  <a href="#" class="logo">CLUB y2k</a>
+  <nav>
+    <ul class="main-nav">
+      <li><a href="#">26SS Bra Top</a></li>
+      <li><a href="#">Best Sellers</a></li>
+      <li><a href="#">Bras</a></li>
+      <li><a href="#">Underwear</a></li>
+      <li><a href="#">Clothing</a></li>
+      <li><a href="#">Accessories</a></li>
+      <li><a href="#">Brand</a></li>
+    </ul>
+  </nav>
+  <div class="header-icons">
+    <button class="icon-btn" aria-label="Language">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="Cart">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="Account">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-date">4.30 – 5.10</p>
+    <h1 class="hero-title">Mother's Day Special</h1>
+    <div class="hero-offers">
+      <div class="offer-discount">
+        Buy 3 Get
+        <strong>15% OFF</strong>
+      </div>
+      <div class="offer-free">
+        <span class="offer-badge">First 500 Customers Only!</span>
+        <p class="offer-free-title">FREE PANTY</p>
+        <p class="offer-free-desc">Free Cool Fit Panty<br>on orders over 130 USD</p>
+      </div>
+    </div>
+    <a href="#" class="shop-now-link">SHOP NOW</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-fig"></div>
+    <div class="hero-fig"></div>
+    <div class="hero-fig"></div>
+  </div>
+</section>
+
+<div class="carousel-dots">
+  <div class="dot active"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+</div>
+
+<!-- BEST SELLERS -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Best Sellers</h2>
+    <ul class="filter-tabs">
+      <li class="active"><a href="#">Best Sellers</a></li>
+      <li><a href="#">Bras</a></li>
+      <li><a href="#">Underwear</a></li>
+      <li><a href="#">Active Wear</a></li>
+      <li><a href="#">Loungewear</a></li>
+      <li><a href="#">Accessories</a></li>
+    </ul>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-img-wrap p1">
+        <div class="badge-pos"><span class="badge-discount">-26%</span></div>
+        <button class="prod-arrow">›</button>
+      </div>
+      <p class="product-name">COOL FIT BRA VOLUME FIT</p>
+      <p class="product-price"><span class="price-orig">56.00 USD</span><span class="price-sale">41.00 USD</span></p>
+      <div class="color-swatches">
+        <span class="swatch sel" style="background:#dce8d8;"></span>
+        <span class="swatch" style="background:#c8d0b8;"></span>
+        <span class="swatch" style="background:#d8c8b4;"></span>
+        <span class="swatch" style="background:#c4b4a0;"></span>
+        <span class="swatch" style="background:#f0d0c0;"></span>
+        <span class="swatch" style="background:#e8dcd0;"></span>
+        <span class="swatch" style="background:#888;"></span>
+        <span class="swatch" style="background:#444;"></span>
+        <span class="swatch" style="background:#111;"></span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap p2">
+        <div class="badge-pos"><span class="badge-discount">-26%</span></div>
+        <button class="prod-arrow">›</button>
+      </div>
+      <p class="product-name">COOL FIT BRA SIGNATURE</p>
+      <p class="product-price"><span class="price-orig">46.00 USD</span><span class="price-sale">34.00 USD</span></p>
+      <div class="color-swatches">
+        <span class="swatch sel" style="background:#8a6848;"></span>
+        <span class="swatch" style="background:#e8e0d0;"></span>
+        <span class="swatch" style="background:#d8c8b0;"></span>
+        <span class="swatch" style="background:#c8b89a;"></span>
+        <span class="swatch" style="background:#f0dcc0;"></span>
+        <span class="swatch" style="background:#aaa;"></span>
+        <span class="swatch" style="background:#555;"></span>
+        <span class="swatch" style="background:#111;"></span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap p3">
+        <div class="badge-pos"><span class="badge-discount">-26%</span></div>
+        <button class="choose-opts-btn">Choose Options</button>
+      </div>
+      <p class="product-name">COOL FIT BRA VOLUME FIT PLUS</p>
+      <p class="product-price"><span class="price-orig">58.00 USD</span><span class="price-sale">43.00 USD</span></p>
+      <div class="color-swatches">
+        <span class="swatch sel" style="background:#f5f0e4;"></span>
+        <span class="swatch" style="background:#e8d8c0;"></span>
+        <span class="swatch" style="background:#d4c8b0;"></span>
+        <span class="swatch" style="background:#c4b4a0;"></span>
+        <span class="swatch" style="background:#b0a490;"></span>
+        <span class="swatch" style="background:#555;"></span>
+        <span class="swatch" style="background:#111;"></span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap p4">
+        <div class="badge-pos"><span class="badge-discount">-21%</span></div>
+        <button class="prod-arrow">›</button>
+      </div>
+      <p class="product-name">COOL FIT BRA VOLUME LIFT UP</p>
+      <p class="product-price"><span class="price-orig">51.00 USD</span><span class="price-sale">40.00 USD</span></p>
+      <div class="color-swatches">
+        <span class="swatch sel" style="background:#e8c8c0;"></span>
+        <span class="swatch" style="background:#e0d8d0;"></span>
+        <span class="swatch" style="background:#d0c4b8;"></span>
+        <span class="swatch" style="background:#c8b8a8;"></span>
+        <span class="swatch" style="background:#999;"></span>
+        <span class="swatch" style="background:#555;"></span>
+        <span class="swatch" style="background:#111;"></span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap p5">
+        <div class="badge-pos"><span class="badge-discount">-22%</span></div>
+        <button class="prod-arrow">›</button>
+      </div>
+      <p class="product-name">COOL FIT BRA SIGNATURE PLUS</p>
+      <p class="product-price"><span class="price-orig">47.00 USD</span><span class="price-sale">37.00 USD</span></p>
+      <div class="color-swatches">
+        <span class="swatch sel" style="background:#f0dcd8;"></span>
+        <span class="swatch" style="background:#ddd0cc;"></span>
+        <span class="swatch" style="background:#111;"></span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap p6">
+        <div class="badge-pos"><span class="badge-soldout">SOLD OUT</span></div>
+        <button class="prod-arrow">›</button>
+      </div>
+      <p class="product-name">T-SHIRT FRONT CLOSE BRA</p>
+      <p class="product-price"><span class="price-orig">44.00 USD</span><span class="price-sale">39.55 USD</span></p>
+      <div class="color-swatches">
+        <span class="swatch sel" style="background:#d4c8bc;"></span>
+        <span class="swatch" style="background:#c0b4a8;"></span>
+        <span class="swatch" style="background:#111;"></span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap p7">
+        <div class="badge-pos"><span class="badge-discount">-25%</span></div>
+        <button class="prod-arrow">›</button>
+      </div>
+      <p class="product-name">T-SHIRT LIGHT BRA 2.0</p>
+      <p class="product-price"><span class="price-orig">44.00 USD</span><span class="price-sale">33.00 USD</span></p>
+      <div class="color-swatches">
+        <span class="swatch sel" style="background:#c4c8b8;"></span>
+        <span class="swatch" style="background:#b0b4a0;"></span>
+        <span class="swatch" style="background:#888;"></span>
+        <span class="swatch" style="background:#111;"></span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap p8">
+        <div class="badge-pos"><span class="badge-discount">-23%</span></div>
+        <button class="prod-arrow">›</button>
+      </div>
+      <p class="product-name">COOL FIT BRA OFF SHOULDER VOLUME</p>
+      <p class="product-price"><span class="price-orig">47.00 USD</span><span class="price-sale">36.00 USD</span></p>
+      <div class="color-swatches">
+        <span class="swatch sel" style="background:#e8e0d4;"></span>
+        <span class="swatch" style="background:#f0d8c8;"></span>
+        <span class="swatch" style="background:#111;"></span>
+      </div>
+    </div>
+
+  </div>
+  <div class="view-all-wrap">
+    <a href="#" class="view-all-btn">View All</a>
+  </div>
+</section>
+
+<!-- POPULAR CATEGORIES -->
+<section class="section" style="background:#fafafa;padding-top:48px;padding-bottom:60px;">
+  <div class="section-header-arrows">
+    <h2 class="section-title">Popular Categories</h2>
+    <div class="nav-arrows">
+      <button class="nav-arrow-btn">‹</button>
+      <button class="nav-arrow-btn">›</button>
+    </div>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card">
+      <div class="cat-img c1"></div>
+      <div class="cat-bottom">
+        <div>
+          <p class="cat-name">Cool Fit</p>
+          <p class="cat-desc">Body-hugging fit with breathable fabric</p>
+        </div>
+        <span class="cat-arrow">↗</span>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img c2"></div>
+      <div class="cat-bottom">
+        <div>
+          <p class="cat-name">AllTension</p>
+          <p class="cat-desc">Slip-resistant activewear designed for versatility</p>
+        </div>
+        <span class="cat-arrow">↗</span>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img c3"></div>
+      <div class="cat-bottom">
+        <div>
+          <p class="cat-name">Lacett</p>
+          <p class="cat-desc">Seamless underwear with a touch of lace fabric</p>
+        </div>
+        <span class="cat-arrow">↗</span>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img c4"></div>
+      <div class="cat-bottom">
+        <div>
+          <p class="cat-name">Cool Fit</p>
+          <p class="cat-desc">Body-hugging fit with breathable fabric</p>
+        </div>
+        <span class="cat-arrow">↗</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW ARRIVAL -->
+<section class="new-arrival">
+  <div class="na-left">
+    <div class="na-thumbs">
+      <div class="na-thumb"></div>
+      <div class="na-thumb"></div>
+      <div class="na-thumb"></div>
+    </div>
+    <div class="na-main-img"></div>
+  </div>
+  <div class="na-right">
+    <p class="na-label">NEW ARRIVAL</p>
+    <h2 class="na-heading">COTTON BRA TOP</h2>
+    <div class="na-card-wrap">
+      <div class="na-card">
+        <span class="na-card-badge">-24%</span>
+        <div class="na-card-img"></div>
+        <button class="na-choose-btn">Choose Options</button>
+      </div>
+      <button class="na-prev">‹</button>
+      <button class="na-next">›</button>
+    </div>
+    <div class="na-prod-row">
+      <div>
+        <p class="na-prod-name">COTTON BRA TOP BUTTON</p>
+        <p class="na-prod-price">
+          <span class="orig">44.00 USD</span>
+          <span class="sale">37.00 USD</span>
+        </p>
+      </div>
+      <span style="font-size:18px;color:#aaa;">›</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <p class="footer-col-title">Shop</p>
+      <ul class="footer-links-list">
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">Our Collections</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Help</p>
+      <ul class="footer-links-list">
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns & Exchange</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">About Us</p>
+      <ul class="footer-links-list">
+        <li><a href="#">Our Brand</a></li>
+        <li><a href="#">Our Store</a></li>
+        <li><a href="#">Influencers & Affiliate</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Get 10% Off</p>
+      <p class="footer-email-desc">Sign up for early access to exclusive promotions, new arrivals, and special releases.</p>
+      <div class="email-form">
+        <input type="email" placeholder="Enter your Email">
+        <button>→</button>
+      </div>
+      <div class="social-icons">
+        <!-- Facebook -->
+        <a href="#" class="social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <!-- X/Twitter -->
+        <a href="#" class="social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a href="#" class="social-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <!-- TikTok -->
+        <a href="#" class="social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.72a4.85 4.85 0 0 1-1.01-.03z"/></svg>
+        </a>
+        <!-- YouTube -->
+        <a href="#" class="social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#fff"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>
+      <p class="footer-company">Deep Dive Inc.<br>805-86-02222 | CEO: Seongeun Lee<br>14-15/F, 431, Teheran-ro, Gangnam-gu, Seoul, Republic of Korea, 06159</p>
+      <div class="footer-policy">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-brand">CLUB y2k</div>
+      <p class="footer-copy">Copyright © CLUB y2k All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="rewards-btn">★ Rewards</button>
+
+</body>
+</html>
